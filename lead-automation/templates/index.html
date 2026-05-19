@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lead Follow-Up</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 40px;
+        color: #111;
+      }
+      .container {
+        max-width: 760px;
+      }
+      label {
+        display: block;
+        margin: 14px 0 6px;
+        font-weight: 600;
+      }
+      input[type="text"], input[type="email"] {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      button {
+        margin-top: 18px;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #2563eb;
+        color: white;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .hint {
+        color: #555;
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .status {
+        margin-top: 18px;
+        padding: 12px;
+        border-radius: 10px;
+        background: #f3f4f6;
+      }
+      footer {
+        margin-top: 30px;
+        color: #666;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Automated Lead Follow-Up</h1>
+      <p>Submit lead details to generate a personalized business audit PDF and email it to the lead.</p>
+
+      <form method="post" action="/submit">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required />
+
+        <label for="company">Company</label>
+        <input id="company" name="company" type="text" required />
+
+        <label for="website">Website (optional)</label>
+        <input id="website" name="website" type="text" placeholder="https://example.com" />
+
+        <button type="submit">Generate & Email Audit</button>
+      </form>
+
+      <div class="status">
+        <strong>Note:</strong>
+        <div class="hint">
+          This prototype will continue even if enrichment or OpenAI fails (it will use mock fallback data).
+        </div>
+      </div>
+
+      <footer>Built with FastAPI, ReportLab, OpenAI, and SMTP.</footer>
+    </div>
+  </body>
+</html>
